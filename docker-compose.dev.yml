@@ -1,0 +1,40 @@
+# SubsTracker 开发环境配置
+version: '3.8'
+
+services:
+  # SubsTracker 开发服务器
+  substracker-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "3000:3000"
+      - "9229:9229"  # Node.js 调试端口
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - JWT_SECRET=dev-secret-key
+      - NOTIFICATION_WEBHOOK=
+    volumes:
+      # 挂载源代码用于热重载
+      - .:/app
+      - /app/node_modules
+      # 挂载日志目录
+      - ./logs:/app/logs
+    restart: unless-stopped
+    networks:
+      - substracker-dev-network
+    command: npm run dev
+
+  # Redis (开发环境)
+  redis-dev:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    command: redis-server --save "" --appendonly no
+    networks:
+      - substracker-dev-network
+
+networks:
+  substracker-dev-network:
+    driver: bridge

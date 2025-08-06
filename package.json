@@ -1,0 +1,80 @@
+{
+  "name": "substracker-optimized",
+  "version": "2.0.0",
+  "description": "基于 Cloudflare Workers 的现代化订阅管理系统",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest",
+    "test:watch": "vitest --watch",
+    "test:coverage": "vitest --coverage",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "type-check": "tsc --noEmit",
+    "build": "npm run lint && npm run test && npm run type-check",
+    "local": "node local-server.js",
+    "docker:build": "docker build -t substracker-optimized .",
+    "docker:run": "docker run -p 3000:3000 substracker-optimized"
+  },
+  "keywords": [
+    "cloudflare-workers",
+    "subscription-management",
+    "notification",
+    "lunar-calendar",
+    "serverless",
+    "javascript",
+    "modern",
+    "pagination",
+    "advanced-search",
+    "bulk-operations",
+    "tagging"
+  ],
+  "author": "SubsTracker Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20231025.0",
+    "@types/node": "^20.0.0",
+    "@vitest/coverage-v8": "^1.0.0",
+    "eslint": "^8.0.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-import": "^2.29.0",
+    "jsdom": "^23.0.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.0.0",
+    "vitest": "^1.0.0",
+    "wrangler": "^3.0.0"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/substracker-optimized"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/substracker-optimized/issues"
+  },
+  "homepage": "https://github.com/your-username/substracker-optimized#readme",
+  "vitest": {
+    "environment": "jsdom",
+    "testTimeout": 10000,
+    "coverage": {
+      "reporter": ["text", "json", "html"],
+      "exclude": [
+        "node_modules/",
+        "tests/",
+        "*.config.js",
+        "local-server.js",
+        "docker/"
+      ]
+    }
+  }
+}
